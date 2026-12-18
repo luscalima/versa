@@ -27,9 +27,10 @@ export class ActivationService {
 
   async sendNewUserEmail(user: User, token: string): Promise<void> {
     const appUrl = useAppUrl()
+    const { mail } = useRuntimeConfig()
 
     await this.mailer.send({
-      from: 'contact@versa.com',
+      from: mail.from,
       subject: 'Activate your account',
       text: `Hi, ${user.username}! Activate your account by clicking the link below:
 

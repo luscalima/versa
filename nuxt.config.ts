@@ -16,6 +16,7 @@ export default defineNuxtConfig({
       name: process.env.DB_NAME,
     },
     mail: {
+      from: process.env.MAIL_FROM,
       host: process.env.MAIL_HOST,
       port: Number(process.env.MAIL_PORT),
       user: process.env.MAIL_USER,
