@@ -7,6 +7,7 @@ export default defineNuxtConfig({
     componentDir: '@/components/ui',
   },
   runtimeConfig: {
+    appUrl: process.env.APP_URL,
     database: {
       host: process.env.DB_HOST,
       port: Number(process.env.DB_PORT),
@@ -15,6 +16,7 @@ export default defineNuxtConfig({
       name: process.env.DB_NAME,
     },
     mail: {
+      from: process.env.MAIL_FROM,
       host: process.env.MAIL_HOST,
       port: Number(process.env.MAIL_PORT),
       user: process.env.MAIL_USER,
