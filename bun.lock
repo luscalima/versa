@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "versa",
+      "name": "candelar",
       "dependencies": {
         "@lucide/vue": "^1.17.0",
         "@nuxt/eslint": "1.15.2",

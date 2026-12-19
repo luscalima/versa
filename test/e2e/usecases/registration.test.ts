@@ -24,7 +24,7 @@ const USER_PAYLOAD = {
 const ACTIVATION_ENDPOINT = '/v1/activations'
 const ACTIVATION_EMAIL_SUBJECT = 'Activate your account'
 const ACTIVATION_TOKEN_PATTERN = /\/([a-fA-F0-9-]*)$/im
-const ACTIVATION_TOKEN_SENDER_EMAIL = 'contact@versa.com'
+const ACTIVATION_TOKEN_SENDER_EMAIL = 'contato@candelar.com.br'
 
 describe('Account registration and activation flow', () => {
   beforeEach(async () => {

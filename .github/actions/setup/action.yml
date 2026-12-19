@@ -18,9 +18,9 @@ runs:
         DB_PORT=5432
         DB_USER=postgres
         DB_PASSWORD=postgres
-        DB_NAME=versa_test
-        DB_NAME_TEST=versa_test
-        MAIL_FROM=contact@versa.com
+        DB_NAME=candelar_test
+        DB_NAME_TEST=candelar_test
+        MAIL_FROM=contato@candelar.com.br
         MAIL_HOST=localhost
         MAIL_PORT=1025
         LOCAL_MAIL_WEB_PORT=8025

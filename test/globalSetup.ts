@@ -4,7 +4,7 @@ import waitOn from 'wait-on'
 import pg from 'pg'
 
 async function setupDatabase() {
-  const TEST_DB_NAME = 'versa_test'
+  const TEST_DB_NAME = 'candelar_test'
   const env = loadEnv('', process.cwd(), '')
 
   const client = new pg.Client({
@@ -12,7 +12,7 @@ async function setupDatabase() {
     port: Number(env.DB_PORT),
     user: env.DB_USER,
     password: env.DB_PASSWORD,
-    database: env.DB_NAME,
+    database: 'postgres',
   })
 
   await client.connect()
