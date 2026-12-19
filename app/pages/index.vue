@@ -2,7 +2,7 @@
 import { AlertTriangleIcon } from '@lucide/vue'
 
 useHead({
-  title: 'versa',
+  title: 'candelar',
 })
 
 const clickMe = ref(false)
@@ -11,7 +11,7 @@ const clickMe = ref(false)
 <template>
   <div class="flex h-screen w-full items-center justify-center">
     <div class="w-96">
-      <h1 class="text-2xl font-bold text-center mb-4">versa</h1>
+      <h1 class="text-2xl font-bold text-center mb-4">candelar</h1>
       <AppAlert variant="destructive">
         <AlertTriangleIcon />
         <AppAlertTitle>Under construction</AppAlertTitle>
