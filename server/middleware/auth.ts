@@ -1,10 +1,4 @@
-import { NativeGeneratorAdapter } from '~~/server/infra/adapters/nativeGeneratorAdapter'
-import { NativeHasherAdapter } from '~~/server/infra/adapters/nativeHasherAdapter'
-import { KnexSessionRepository } from '~~/server/infra/repositories/knexSessionRepository'
-import { KnexUserRepository } from '~~/server/infra/repositories/knexUserRepository'
-import { SessionService } from '~~/server/modules/sessions/sessionService'
 import { AnonymousUser } from '~~/server/modules/users/user'
-import { UserService } from '~~/server/modules/users/userService'
 
 export default defineEventHandler(async event => {
   event.context.user = new AnonymousUser()
@@ -16,21 +10,14 @@ export default defineEventHandler(async event => {
   }
 
   try {
-    const db = useDatabase()
-    const sessionRepository = new KnexSessionRepository(db)
-    const userRepository = new KnexUserRepository(db)
-    const hasher = new NativeHasherAdapter()
-    const generator = new NativeGeneratorAdapter()
-    const sessionService = new SessionService(sessionRepository, userRepository, hasher, generator)
-    const userService = new UserService(userRepository, hasher)
-
-    const sessionResult = await sessionService.getValid(sessionId)
+    const { services } = useContainer()
+    const sessionResult = await services.sessions.getValid(sessionId)
 
     if (sessionResult.isErr()) {
       return
     }
 
-    const userResult = await userService.getById(sessionResult.value.userId)
+    const userResult = await services.users.getById(sessionResult.value.userId)
 
     if (userResult.isErr()) {
       return
