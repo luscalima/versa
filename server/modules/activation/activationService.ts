@@ -4,10 +4,14 @@ import type { MailPort } from '../mail/mailPort'
 import type { User } from '../users/user'
 import type { ActivationRepository } from './activationRepository'
 import type { AppError } from '~~/server/utils/errors'
-import { useAppUrl } from '~~/server/utils/useAppUrl'
 import { Permissions } from '../authorization/permissions'
 import type { ActivationToken } from './activationToken'
 import { can } from '../authorization/authorization'
+
+export interface ActivationServiceConfig {
+  appUrl: string
+  mailFrom: string
+}
 
 export class ActivationService {
   static EXPIRATION_IN_MILLISECONDS = 15 * 60 * 1000
@@ -15,6 +19,7 @@ export class ActivationService {
   constructor(
     private activationRepository: ActivationRepository,
     private mailer: MailPort,
+    private readonly config: ActivationServiceConfig,
   ) {}
 
   async create(user: User): Promise<Result<string, AppError>> {
@@ -26,15 +31,12 @@ export class ActivationService {
   }
 
   async sendNewUserEmail(user: User, token: string): Promise<void> {
-    const appUrl = useAppUrl()
-    const { mail } = useRuntimeConfig()
-
     await this.mailer.send({
-      from: mail.from,
+      from: this.config.mailFrom,
       subject: 'Activate your account',
       text: `Hi, ${user.username}! Activate your account by clicking the link below:
 
-${appUrl}/register/activate/${token}
+${this.config.appUrl}/register/activate/${token}
 `,
       to: user.email,
     })

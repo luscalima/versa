@@ -1,16 +1,12 @@
-import { KnexDatabaseRepository } from '~~/server/infra/repositories/knexDatabaseRepository'
 import { Permissions } from '~~/server/modules/authorization/permissions'
-import { DatabaseService } from '~~/server/modules/database/databaseService'
 import {
   migrationRunSchema,
   serializeMigrationRun,
 } from '~~/server/modules/serialization/migration'
-import { validateResponse } from '~~/server/utils/validateResponse'
 
 export default defineRouteHandler(requirePermissions([Permissions.RUN_MIGRATION]), async event => {
-  const repository = new KnexDatabaseRepository(useDatabase())
-  const service = new DatabaseService(repository)
-  const result = await service.runMigrations()
+  const { services } = useContainer()
+  const result = await services.database.runMigrations()
 
   if (result.isErr()) {
     return result.error
