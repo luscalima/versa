@@ -1,10 +1,30 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
-  modules: ['@nuxtjs/tailwindcss', 'shadcn-nuxt', '@nuxt/eslint', '@nuxt/test-utils/module'],
+  modules: [
+    '@nuxtjs/tailwindcss',
+    'shadcn-nuxt',
+    '@nuxt/eslint',
+    '@nuxt/test-utils/module',
+    '@nuxt/icon/module',
+    '@nuxt/fonts',
+  ],
+  fonts: {
+    families: [
+      { name: 'Playfair Display', provider: 'google', weights: [500, 600], subsets: ['latin'] },
+      { name: 'Raleway', provider: 'google', weights: [400, 500, 600], subsets: ['latin'] },
+      { name: 'Red Hat Mono', provider: 'google', weights: [500], subsets: ['latin'] },
+    ],
+  },
   shadcn: {
     prefix: 'App',
     componentDir: '@/components/ui',
+  },
+  icon: {
+    mode: 'svg',
+    serverBundle: {
+      collections: ['ph'],
+    },
   },
   runtimeConfig: {
     appUrl: process.env.APP_URL,

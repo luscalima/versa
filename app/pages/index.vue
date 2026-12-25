@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { AlertTriangleIcon } from '@lucide/vue'
-
 useHead({
   title: 'candelar',
 })
@@ -13,7 +11,7 @@ const clickMe = ref(false)
     <div class="w-96">
       <h1 class="text-2xl font-bold text-center mb-4">candelar</h1>
       <AppAlert variant="destructive">
-        <AlertTriangleIcon />
+        <Icon name="ph:warning" />
         <AppAlertTitle>Under construction</AppAlertTitle>
         <AppAlertDescription>
           This application is currently under construction. Please check back later for updates.

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { AlertTriangleIcon } from '@lucide/vue'
-
 useHead({
   title: 'Status',
 })
@@ -10,9 +8,11 @@ const { data: status, refresh: refreshStatus } = await useFetch('/api/v1/status'
 })
 
 // This polling is not ideal, but it works for now
-setInterval(async () => {
-  await refreshStatus()
-}, 3_000)
+onNuxtReady(() => {
+  setInterval(async () => {
+    await refreshStatus()
+  }, 3_000)
+})
 </script>
 
 <template>
@@ -24,7 +24,10 @@ setInterval(async () => {
     >
       <p><strong>Última atualização:</strong> {{ new Date(status?.updatedAt).toLocaleString() }}</p>
       <strong class="uppercase">Database</strong>
-      <div class="pl-4">
+      <div
+        v-if="status.database"
+        class="pl-4"
+      >
         <p><strong>Version:</strong> {{ status.database.version }}</p>
         <p><strong>Maximum number of connections:</strong> {{ status.database.maxConnections }}</p>
         <p><strong>Open connections:</strong> {{ status.database.openedConnections }}</p>
@@ -35,7 +38,7 @@ setInterval(async () => {
       class="mt-4"
     >
       <AppAlert variant="destructive">
-        <AlertTriangleIcon />
+        <Icon name="ph:warning" />
         <AppAlertDescription> Data loading failed. </AppAlertDescription>
       </AppAlert>
     </div>
