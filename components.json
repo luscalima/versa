@@ -1,7 +1,7 @@
 {
   "$schema": "https://shadcn-vue.com/schema.json",
   "style": "new-york",
-  "font": "figtree",
+  "font": "raleway",
   "typescript": true,
   "tailwind": {
     "config": "",
